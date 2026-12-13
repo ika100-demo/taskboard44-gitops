@@ -38,7 +38,7 @@ As a task board user, I want to create a task with a title and an optional due d
 
 - Reading, editing, completing or deleting a single task, on the website or in the API.
 - Filtering, sorting options, search or paging of the list.
-- Users, login and per-user task lists.
+- Users, login, access control and per-user task lists: everyone who can reach the website sees and creates every task (A10).
 - Moving tasks that exist in memory at the switch into the database (they are lost on the next restart anyway).
 - Database backups and restore (a later spec).
 - Making the feature available in staging or prod beyond what normal promotion does; this spec adds no environment limit.
@@ -54,6 +54,7 @@ As a task board user, I want to create a task with a title and an optional due d
 - **A7** The database is one Postgres database per environment, declared as a resource of the system and used only by the Task API; the website talks only to the Task API (other option: the website reads the database directly; affects AC-001.1, AC-001.2, AC-001.8).
 - **A8** A database outage gives 503 with a JSON error body, and the API reports itself not ready while the database is unreachable (other option: 500; affects AC-001.8).
 - **A9** Duplicate titles stay allowed, as in the API today (other option: reject duplicates; affects AC-001.5).
+- **A10** No login: anyone who can reach the website or the Task API in an environment can see and create every task, as with the API today; login is a later spec (other option: require login now; affects AC-001.3, AC-001.5) (decided by the user 2026-12-13).
 
 ## Notes for the architect
 
@@ -63,7 +64,7 @@ As a task board user, I want to create a task with a title and an optional due d
 
 ## Open questions
 
-- The website and the Task API have no login: anyone who can reach the website in an environment can see and create all tasks. Is that acceptable for this spec? (suggested: yes, the same as the API today; login is a later spec; affects AC-001.3, AC-001.5)
+- ~~The website and the Task API have no login: anyone who can reach the website in an environment can see and create all tasks. Is that acceptable for this spec? (suggested: yes, the same as the API today; login is a later spec; affects AC-001.3, AC-001.5)~~ Answered 2026-12-13: yes, see A10 and Non-goals.
 
 <!-- Priority levels (spec 196) for the product-manager's PRIORITY line: P0 an outage, data loss, a security problem, or something that blocks all other work; P1 a normal bug or feature; the fallback when nothing signals urgency; P2 cosmetic, a convenience, or something with an easy workaround. A reason is "P<n>: <phrase>", one of: P0: outage, data loss, security problem, blocks all other work; P1: normal bug or feature; P2: cosmetic, convenience, easy workaround. -->
 
@@ -71,3 +72,4 @@ As a task board user, I want to create a task with a title and an optional due d
 
 - 2026-12-13 created
 - 2026-12-13 priority P1 proposed: P1: normal bug or feature
+- 2026-12-13 open question on access answered (no login, accepted): A10 added, non-goal clarified
